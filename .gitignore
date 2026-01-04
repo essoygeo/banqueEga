@@ -1,14 +1,27 @@
+########################
 # Backend Java / JEE
+########################
 target/
 *.class
 *.log
-.idea/
-*.iml
 
-# Frontend
+########################
+# Frontend Angular
+########################
 node_modules/
 dist/
+.angular/
 .env
 
-# Système
+########################
+# IDE
+########################
+.idea/
+*.iml
+.vscode/
+
+########################
+# OS
+########################
 .DS_Store
+Thumbs.db
