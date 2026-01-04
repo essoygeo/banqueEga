@@ -48,7 +48,7 @@ Le projet est divisé en deux parties :
 
 \- Maven
 
-\- Base de données : (MySQL / H2 / autre)
+\- Base de données : MySQL 
 
 
 
