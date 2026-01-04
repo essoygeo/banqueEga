@@ -1,0 +1,94 @@
+<div class="card">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2>Transactions</h2>
+    <a routerLink="/transactions/new" class="btn btn-primary">Nouvelle transaction</a>
+  </div>
+
+  <div class="card mb-2">
+    <h3>Filtres</h3>
+    <div class="d-flex gap-2" style="flex-wrap: wrap;">
+      <div class="form-group" style="flex: 1; min-width: 200px;">
+        <label for="selectedCompteId">Compte</label>
+        <select 
+          id="selectedCompteId" 
+          [(ngModel)]="selectedCompteId" 
+          (change)="onFilterChange()"
+          class="form-control"
+        >
+          <option [value]="null">Tous les comptes</option>
+          <option *ngFor="let compte of comptes" [value]="compte.id">
+            {{ compte.numeroCompte }} - {{ compte.typeCompte }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group" style="flex: 1; min-width: 150px;">
+        <label for="dateDebut">Date début</label>
+        <input 
+          type="date" 
+          id="dateDebut" 
+          [(ngModel)]="dateDebut" 
+          (change)="onFilterChange()"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group" style="flex: 1; min-width: 150px;">
+        <label for="dateFin">Date fin</label>
+        <input 
+          type="date" 
+          id="dateFin" 
+          [(ngModel)]="dateFin" 
+          (change)="onFilterChange()"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: flex-end;">
+        <button 
+          *ngIf="selectedCompteId && dateDebut && dateFin"
+          (click)="downloadReleve()" 
+          class="btn btn-success"
+        >
+          Télécharger relevé PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <table *ngIf="!loading && transactions.length > 0">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Montant</th>
+        <th>Compte</th>
+        <th>Compte destination</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let transaction of transactions">
+        <td>{{ transaction.dateTransaction | date:'short' }}</td>
+        <td>{{ transaction.typeTransaction }}</td>
+        <td [style.color]="transaction.typeTransaction === TypeTransaction.DEPOT || transaction.typeTransaction === TypeTransaction.VIREMENT_ENTRANT ? 'green' : 'red'">
+          {{ transaction.montant | number:'1.2-2' }} FCFA
+        </td>
+        <td>{{ transaction.compteNumero }}</td>
+        <td>{{ transaction.compteDestinationNumero || '-' }}</td>
+        <td>{{ transaction.description || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && transactions.length === 0" class="empty-state">
+    Aucune transaction trouvée
+  </div>
+</div>
+

@@ -1,0 +1,18 @@
+<header>
+  <div class="container">
+    <h1>Banque EGA</h1>
+    <nav *ngIf="authService.isAuthenticated()">
+      <ul>
+        <li><a routerLink="/dashboard" routerLinkActive="active">Tableau de bord</a></li>
+        <li><a routerLink="/clients" routerLinkActive="active">Clients</a></li>
+        <li><a routerLink="/comptes" routerLinkActive="active">Comptes</a></li>
+        <li><a routerLink="/transactions" routerLinkActive="active">Transactions</a></li>
+        <li *ngIf="authService.isAdmin()" style="color: #ffc107; font-weight: bold;">
+          (Admin)
+        </li>
+        <li><a href="#" (click)="logout(); $event.preventDefault()">Déconnexion</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+

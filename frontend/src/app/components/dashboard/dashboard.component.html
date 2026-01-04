@@ -1,0 +1,56 @@
+<div class="card">
+  <div class="card-header">
+    Tableau de bord
+    <span *ngIf="authService.isAdmin()" style="color: #ffc107; font-weight: bold; margin-left: 1rem;">(Administrateur)</span>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <div *ngIf="!loading">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+      <div class="card">
+        <h3>{{ authService.isAdmin() ? 'Tous les clients' : 'Mon profil' }}</h3>
+        <p style="font-size: 2rem; margin: 0.5rem 0;">{{ clients.length }}</p>
+        <a routerLink="/clients" class="btn btn-primary">Voir {{ authService.isAdmin() ? 'tous' : 'détails' }}</a>
+      </div>
+
+      <div class="card">
+        <h3>{{ authService.isAdmin() ? 'Tous les comptes' : 'Mes comptes' }}</h3>
+        <p style="font-size: 2rem; margin: 0.5rem 0;">{{ comptes.length }}</p>
+        <a routerLink="/comptes" class="btn btn-primary">Voir {{ authService.isAdmin() ? 'tous' : 'mes comptes' }}</a>
+      </div>
+
+      <div class="card">
+        <h3>{{ authService.isAdmin() ? 'Toutes les transactions' : 'Mes transactions' }}</h3>
+        <p style="font-size: 2rem; margin: 0.5rem 0;">{{ transactions.length }}</p>
+        <a routerLink="/transactions" class="btn btn-primary">Voir {{ authService.isAdmin() ? 'toutes' : 'mes transactions' }}</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Transactions récentes</h3>
+      <table *ngIf="transactions.length > 0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Montant</th>
+            <th>Compte</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of transactions">
+            <td>{{ transaction.dateTransaction | date:'short' }}</td>
+            <td>{{ transaction.typeTransaction }}</td>
+            <td>{{ transaction.montant | number:'1.2-2' }} FCFA</td>
+            <td>{{ transaction.compteNumero }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="transactions.length === 0" class="empty-state">
+        Aucune transaction récente
+      </div>
+    </div>
+  </div>
+</div>
+

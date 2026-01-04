@@ -1,0 +1,14 @@
+# Backend Java / JEE
+target/
+*.class
+*.log
+.idea/
+*.iml
+
+# Frontend
+node_modules/
+dist/
+.env
+
+# Système
+.DS_Store
