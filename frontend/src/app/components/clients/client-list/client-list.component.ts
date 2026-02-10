@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ClientService } from '../../../services/client.service';
-import { AuthService } from '../../../services/auth.service';
+ import { AuthService } from '../../../services/auth.service';
 import { Client } from '../../../models/client.model';
 
 @Component({
@@ -23,7 +23,12 @@ export class ClientListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadClients();
+    // Ne charger les clients que si l'utilisateur est admin
+    if (this.authService.isAdmin()) {
+      this.loadClients();
+    } else {
+      this.loading = false;
+    }
   }
 
   loadClients(): void {

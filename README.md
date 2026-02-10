@@ -10,9 +10,10 @@
 
 \- \*\*Année universitaire\*\* : 2025–2026
 
-\- \*\*Étudiant\*\* : BILLA Madjide
+\- \*\*Étudiant\*\* : BALIKI ESSOHANAM
 
-\- \*\*Classe\*\* : GLSIA
+\- \*\*Classe\*\* : GLSIB
+
 
 
 

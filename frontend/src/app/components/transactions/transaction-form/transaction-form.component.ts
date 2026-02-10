@@ -54,6 +54,15 @@ export class TransactionFormComponent implements OnInit {
     }
   }
 
+  getCompteDisplayText(compte: Compte): string {
+    let text = `${compte.numeroCompte} - ${compte.typeCompte}`;
+    if (compte.clientNom && compte.clientPrenom) {
+      text += ` (${compte.clientPrenom} ${compte.clientNom})`;
+    }
+    text += ` - ${compte.solde?.toFixed(2) || '0.00'} FCFA`;
+    return text;
+  }
+
   onSubmit(): void {
     if (this.transactionForm.valid) {
       if (this.transactionType === 'virement') {
@@ -69,7 +78,13 @@ export class TransactionFormComponent implements OnInit {
             this.router.navigate(['/transactions']);
           },
           error: (error) => {
-            this.errorMessage = error.error?.message || 'Erreur lors du virement';
+            console.error('Erreur virement:', error);
+            // Si c'est une erreur 401/403, afficher le message d'erreur au lieu de rediriger
+            if (error.status === 401 || error.status === 403) {
+              this.errorMessage = error.error?.message || 'Vous n\'êtes pas autorisé à effectuer cette opération';
+            } else {
+              this.errorMessage = error.error?.message || 'Erreur lors du virement';
+            }
           }
         });
       } else {

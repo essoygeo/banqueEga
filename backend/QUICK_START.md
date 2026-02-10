@@ -41,3 +41,5 @@ Pour éviter de configurer JAVA_HOME à chaque session :
 3. Vérifier que `%JAVA_HOME%\bin` est dans PATH
 4. Redémarrer le terminal
 
+
+

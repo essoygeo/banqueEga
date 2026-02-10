@@ -167,9 +167,11 @@ public class TransactionService {
         Compte compteDestination = compteRepository.findById(virementDTO.getCompteDestinationId())
                 .orElseThrow(() -> new ResourceNotFoundException("Compte destination non trouvé avec l'ID: " + virementDTO.getCompteDestinationId()));
 
-        // Vérifier que le compte source appartient à l'utilisateur connecté
-        if (currentUser.getClient() == null || !compteSource.getClient().getId().equals(currentUser.getClient().getId())) {
-            throw new UnauthorizedException("Vous ne pouvez effectuer des virements qu'à partir de vos propres comptes");
+        // Vérifier que le compte source appartient à l'utilisateur connecté (sauf pour les admins)
+        if (!securityUtil.isAdmin()) {
+            if (currentUser.getClient() == null || !compteSource.getClient().getId().equals(currentUser.getClient().getId())) {
+                throw new UnauthorizedException("Vous ne pouvez effectuer des virements qu'à partir de vos propres comptes");
+            }
         }
 
         // Vérifier que les comptes sont différents

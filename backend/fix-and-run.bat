@@ -17,3 +17,5 @@ call mvnw.cmd clean
 echo Lancement de l'application avec mise a jour des dependances...
 call mvnw.cmd spring-boot:run -U
 
+
+
