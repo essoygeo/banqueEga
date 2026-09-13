@@ -19,7 +19,7 @@
 
 \## Description
 
-Ce projet est une application bancaire développée dans le cadre d’un TP JEE.
+Ce projet est une application bancaire développée dans le cadre d’un   de la partique JEE.
 
 Elle permet la gestion des comptes et des opérations bancaires via une architecture
 
